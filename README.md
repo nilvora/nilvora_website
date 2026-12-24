@@ -1,47 +1,49 @@
-# Nilvora Website — Premium Editorial Landing Page
+# Nilvora Website
 
-Static frontend for Nilvora. The redesign keeps the existing no-framework architecture and all policy routes.
+Responsive static landing website for Nilvora, intended for deployment with Cloudflare Pages from GitHub.
 
-## Stack and structure
-- `index.html` — redesigned landing page
-- `css/styles.css` — centralized CSS design tokens, responsive layouts, RTL styles and reduced-motion support
-- `js/main.js` — mobile navigation, EN/AR switching, header state and progressive reveal
-- `js/images.js` — centralized image map for local optimized assets, Nilvora-owned public media URLs and documented placeholders
-- `images/` — six optimized supplied WebP assets
-- `assets/` — existing Nilvora logo and original supporting assets
-- `policies/` — existing terms, privacy and cancellation/refund pages (preserved)
+## Contents
+- `index.html` — landing page
+- `css/styles.css` — responsive design and RTL layout
+- `js/main.js` — mobile navigation, language toggle, search interaction and Coming Soon toast
+- `assets/nilvora-logo.jpeg` — user-provided official logo
+- `assets/aswan-hero.png` — generated scenic hero image
+- `assets/design-reference.jpeg` — supplied visual reference (not used as page background)
+- `policies/terms.html` — draft Terms of Service
+- `policies/privacy.html` — draft Privacy Policy
+- `policies/refunds.html` — draft Cancellation & Refund Policy
 
-## Image map
-`js/images.js` is the single source of truth for landing photography.
+## Preview locally
+Open `index.html` in a browser. For best testing, use VS Code Live Server or another local static server.
 
-| Use | Image |
-|---|---|
-| Hero | `images/nilvora_boats_felucca_sailing.webp` |
-| Boats | `https://media.nilvora.online/boat.jpeg` (local Nile-cruise WebP fallback) |
-| Stays | `https://media.nilvora.online/bee2.jpeg` (local bedroom WebP fallback) |
-| Activities / Nubian day use | `https://media.nilvora.online/dayuse-activity.jpeg` (local activity WebP fallback) |
-| Featured Nile panorama | `https://media.nilvora.online/booat2.jpeg` (local panorama WebP fallback) |
-| Nile-view lounge | `https://media.nilvora.online/beee.jpeg` (local lounge WebP fallback) |
+## Cloudflare Pages settings
+- Production branch: `main`
+- Framework preset: `None`
+- Build command: `exit 0`
+- Build output directory: `/` (repository root)
 
-The user-supplied remote URLs are used as the primary images and have local optimized fallbacks where available. The local originals remain unchanged.
+Cloudflare Pages requires a top-level `index.html` in the configured output directory.
 
-## Photography still required
-The following image map entries intentionally remain placeholders:
-- `dining`: authentic Nile-side dining
-- `crafts`: Nubian handmade crafts
-- `spices`: hibiscus, karkadeh, spices and traditional foods
-- `gifts`: local keepsakes and handmade gifts
+## Before sending to XPay
+1. Verify the official business/support email and replace `hello@nilvora.online` if needed.
+2. Review all policy drafts; they are placeholders, not legal advice or a substitute for your actual operating policies.
+3. Confirm the platform's current availability statements accurately reflect the service.
+4. Confirm that the product/service categories match what you intend to sell and the payment provider permits the activity.
+5. Test mobile layout, navigation, language switch, all policy links and the Coming Soon message.
+6. Verify the deployed website on `https://www.nilvora.online`.
 
-Replace these only after receiving authorized image URLs from the site owner. No stock or generated replacements are used.
+## Image note
+The five category card photographs are loaded from Unsplash image URLs. A working internet connection is needed for those photographs. The hero and logo assets are local files in this repository. Check the relevant image pages and Unsplash license/attribution requirements before commercial use.
 
-## Existing routes and functionality
-- Existing policy routes remain: `policies/terms.html`, `policies/privacy.html`, `policies/refunds.html`.
-- Existing contact email and phone are retained.
-- EN/AR language switch, RTL layout and responsive mobile navigation are retained.
-- No unverified navigation destinations have been introduced.
 
-## Local preview
-Open `index.html` directly or serve the repository with any static HTTP server. No build step or new dependency is required.
+## XPay application version
+- Contact email: nilvora01@gmail.com
+- Phone: +20 111 068 7890
+- Location shown publicly: Aswan, Egypt · Online services
+- Starting prices shown: boats EGP 850, stays EGP 1,600, marketplace products EGP 400, day use EGP 950. Prices are described as starting prices and final details should be confirmed before booking.
+- The deposit value provided for day use was ambiguous (“50”); this version does not claim whether it means EGP 50 or 50%. Clarify before publishing that detail.
+- Review terms, privacy, and cancellation/refund policies against actual operations and applicable requirements before accepting payments.
 
-## Implementation boundaries
-Frontend-only static content. No Django apps, APIs, models, migrations, authentication, CMS, dashboard or checkout functionality were added.
+
+## Policy pages
+The Terms of Service, Privacy Policy, and Cancellation & Refund Policy have been rewritten as general public-facing drafts for Nilvora's planned bookings and marketplace. They do not promise a universal refund window or automatically make every deposit refundable/non-refundable; the terms disclosed for each transaction and applicable law govern. Review the policies against the actual payment, booking, seller, delivery, and data practices before accepting live transactions. These pages are general information, not legal advice.

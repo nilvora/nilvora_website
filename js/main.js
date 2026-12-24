@@ -1,82 +1,172 @@
+
 (() => {
   const body = document.body;
-
-  const imageConfig = window.NILVORA_IMAGES || {};
-  document.querySelectorAll('img[data-image]').forEach(image => {
-    const config = imageConfig[image.dataset.image];
-    if (!config || !config.src) return;
-    image.src = config.src;
-    if (config.fallback) {
-      image.addEventListener('error', () => {
-        if (image.src !== new URL(config.fallback, window.location.href).href) {
-          image.src = config.fallback;
-        }
-      }, { once: true });
-    }
-  });
-
-  const header = document.getElementById('site-header');
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
   const langSelect = document.getElementById('language-select');
 
-  const setHeader = () => header.classList.toggle('scrolled', window.scrollY > 30);
-  setHeader();
-  window.addEventListener('scroll', setHeader, { passive: true });
+  const searchPanel = document.getElementById('search-panel');
+  const searchToggle = document.querySelector('.search-toggle');
+  const searchClose = document.querySelector('.search-close');
+  const searchInput = document.getElementById('site-search');
+  const searchFeedback = document.getElementById('search-feedback');
+  const searchSubmit = document.getElementById('search-submit');
 
+  // Mobile Navigation
   menu.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-  }));
+    const isOpen = nav.classList.toggle('open');
 
+    menu.setAttribute('aria-expanded', String(isOpen));
+    menu.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation' : 'Open navigation'
+    );
+  });
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Search Panel
+  searchToggle.addEventListener('click', () => {
+    searchPanel.hidden = !searchPanel.hidden;
+
+    if (!searchPanel.hidden) {
+      searchInput.focus();
+    }
+  });
+
+  searchClose.addEventListener('click', () => {
+    searchPanel.hidden = true;
+  });
+
+  searchSubmit.addEventListener('click', runSearch);
+
+  searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      runSearch();
+    }
+  });
+
+  function runSearch() {
+    const term = searchInput.value.trim().toLowerCase();
+
+    if (!term) {
+      searchFeedback.textContent =
+        body.dir === 'rtl'
+          ? 'اكتب ما تريد اكتشافه أولًا.'
+          : 'Type something you would like to discover.';
+      return;
+    }
+
+    const cards = [...document.querySelectorAll('.experience-card')];
+
+    const match = cards.find(card =>
+      card.textContent.toLowerCase().includes(term)
+    );
+
+    if (match) {
+      searchFeedback.textContent =
+        body.dir === 'rtl'
+          ? 'وجدنا قسمًا قد يهمك.'
+          : 'We found a section that may interest you.';
+
+      searchPanel.hidden = true;
+
+      match.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+      match.focus({ preventScroll: true });
+      match.style.outline = '2px solid #bd812b';
+
+      setTimeout(() => {
+        match.style.outline = '';
+      }, 1800);
+
+    } else {
+      searchFeedback.textContent =
+        body.dir === 'rtl'
+          ? 'لم نعثر على تطابق. جرّب المراكب أو الإقامات أو المطاعم.'
+          : 'No match found. Try boats, stays, marketplace, dining or day use.';
+    }
+  }
+
+  // Language Switcher
   function setLanguage(language) {
-    const arabic = language === 'ar';
+    const isArabic = language === 'ar';
+
     body.lang = language;
-    body.dir = arabic ? 'rtl' : 'ltr';
+    body.dir = isArabic ? 'rtl' : 'ltr';
+
     document.documentElement.lang = language;
     document.documentElement.dir = body.dir;
-    document.querySelectorAll('[data-en][data-ar]').forEach(element => {
-      const translation = element.dataset[arabic ? 'ar' : 'en'];
-      // Rich text is limited to authored line breaks and emphasis in headings.
-      // Labels and controls update text only, so their existing child elements survive.
-      if (translation.includes('<br>') || translation.includes('<em>')) {
-        element.innerHTML = translation;
-      } else {
-        const inlineElements = [...element.children];
-        element.textContent = translation;
-        inlineElements.forEach(child => element.appendChild(child));
-      }
-    });
-    menu.setAttribute('aria-label', nav.classList.contains('open')
-      ? (arabic ? 'إغلاق القائمة' : 'Close navigation')
-      : (arabic ? 'فتح القائمة' : 'Open navigation'));
-    langSelect.value = language;
-    try { localStorage.setItem('nilvora-language', language); } catch (_) {}
-  }
-  langSelect.addEventListener('change', event => setLanguage(event.target.value));
-  let language = 'en';
-  try { language = localStorage.getItem('nilvora-language') || 'en'; } catch (_) {}
-  setLanguage(language);
-  document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Progressive reveal: content remains visible if scripting or animation is unavailable.
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.intro-band, .section-top, .nile-copy, .culture-copy, .bazaar-heading, .why-heading, .why-list, .contact-section').forEach(el => {
-      el.classList.add('reveal');
-      observer.observe(el);
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      el.innerHTML = el.dataset[isArabic ? 'ar' : 'en'];
     });
+
+    document.querySelectorAll(
+      '[data-en-placeholder][data-ar-placeholder]'
+    ).forEach(el => {
+      el.placeholder = el.dataset[
+        isArabic ? 'arPlaceholder' : 'enPlaceholder'
+      ];
+    });
+
+    // Update accessibility labels
+    searchToggle.setAttribute(
+      'aria-label',
+      isArabic ? 'فتح البحث' : 'Show search'
+    );
+
+    searchClose.setAttribute(
+      'aria-label',
+      isArabic ? 'إغلاق البحث' : 'Close search'
+    );
+
+    menu.setAttribute(
+      'aria-label',
+      menu.classList.contains('open')
+        ? (isArabic ? 'إغلاق القائمة' : 'Close navigation')
+        : (isArabic ? 'فتح القائمة' : 'Open navigation')
+    );
+
+    // Search placeholder
+    searchInput.placeholder = isArabic
+      ? 'مراكب، إقامات، مطاعم...'
+      : 'Boats, stays, dining…';
+
+    langSelect.value = language;
+
+    try {
+      localStorage.setItem('nilvora-language', language);
+    } catch (e) {
+      // Local storage may be unavailable.
+    }
   }
+
+  langSelect.addEventListener('change', event => {
+    setLanguage(event.target.value);
+  });
+
+  // Restore Saved Language
+  let savedLanguage = 'en';
+
+  try {
+    savedLanguage = localStorage.getItem('nilvora-language') || 'en';
+  } catch (e) {
+    // Use English as the default language.
+  }
+
+  setLanguage(savedLanguage);
+
+  // Dynamic Copyright Year
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
 })();

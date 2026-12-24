@@ -1,115 +1,542 @@
+
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#064A52">
-  <meta name="description" content="Discover Aswan through the Nile, welcoming stays, Nubian culture and local experiences with Nilvora.">
-  <meta property="og:title" content="Nilvora — Discover Aswan, differently.">
-  <meta property="og:description" content="A thoughtful gateway to the Nile, local hospitality and the spirit of Aswan.">
-  <meta property="og:image" content="images/nilvora_boats_felucca_sailing.webp">
-  <title>Nilvora — Discover Aswan, differently.</title>
+  <meta name="theme-color" content="#073748">
+  <meta name="description" content="Discover more. Feel Aswan. Explore boat trips, stays, local products, dining and day-use experiences with Nilvora.">
+  <meta property="og:title" content="Nilvora — Discover more. Feel Aswan.">
+  <meta property="og:description" content="Your gateway to Aswan's river experiences, stays, local products and flavors.">
+  <meta property="og:image" content="assets/aswan-hero.png">
+  <title>Nilvora — Discover more. Feel Aswan.</title>
   <link rel="icon" href="assets/nilvora-logo.jpeg">
-  <link rel="preconnect" href="https://media.nilvora.online" crossorigin>
-  <link rel="preload" as="image" href="images/nilvora_boats_felucca_sailing.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="css/styles.css">
-  <script defer src="js/images.js"></script>
   <script defer src="js/main.js"></script>
 </head>
+
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" id="site-header">
-  <a class="brand" href="#home" aria-label="Nilvora home"><img src="assets/nilvora-logo.jpeg" alt="Nilvora"></a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-    <a href="#experiences" data-en="Experiences" data-ar="التجارب">Experiences</a>
-    <a href="#boats" data-en="The Nile" data-ar="النيل">The Nile</a>
-    <a href="#culture" data-en="Culture" data-ar="الثقافة">Culture</a>
-    <a href="#bazaar" data-en="Bazaar" data-ar="البازار">Bazaar</a>
-  </nav>
-  <div class="header-actions">
-    <label class="language-picker"><span aria-hidden="true">◉</span><select id="language-select" aria-label="Choose language"><option value="en">EN</option><option value="ar">AR</option></select></label>
-    <a class="header-contact" href="#contact" data-en="Let's talk" data-ar="تواصل معنا">Let's talk <span>↗</span></a>
-  </div>
-</header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<main id="main">
-  <section class="hero" id="home" aria-labelledby="hero-title">
-    <img class="hero-photo" src="images/nilvora_boats_felucca_sailing.webp" data-image="hero" alt="A felucca sailing across the Nile in Aswan" fetchpriority="high">
-    <div class="hero-shade"></div>
-    <div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero-content">
-      <p class="eyebrow light" data-en="THE SOUTH, AT YOUR OWN PACE" data-ar="الجنوب... على مهل">THE SOUTH, AT YOUR OWN PACE</p>
-      <h1 id="hero-title" data-en="Discover Aswan.<br><em>Feel the extraordinary.</em>" data-ar="اكتشف أسوان.<br><em>وعِش الاستثنائي.</em>">Discover Aswan.<br><em>Feel the extraordinary.</em></h1>
-      <p class="hero-copy" data-en="Follow the river, find a place to stay, and experience the people, places and moments that make Aswan unforgettable." data-ar="اتبع النهر، واختر إقامتك، واكتشف الأماكن والناس واللحظات التي تجعل أسوان تجربة لا تُنسى.">Follow the river, find a place to stay, and experience the people, places and moments that make Aswan unforgettable.</p>
-      <div class="hero-actions">
-        <a class="button button-gold" href="#experiences"><span data-en="Explore Aswan" data-ar="اكتشف أسوان">Explore Aswan</span><b>↗</b></a>
-        <a class="hero-text-link" href="#nile-story" data-en="Discover the Nile" data-ar="اكتشف النيل">Discover the Nile <span>↓</span></a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Nilvora home">
+      <img src="assets/nilvora-logo.jpeg" alt="Nilvora logo">
+    </a>
+
+    <button class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a class="active" href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#experiences" data-en="Boats" data-ar="المراكب">Boats</a>
+      <a href="#experiences" data-en="Stays" data-ar="الإقامات">Stays</a>
+      <a href="#experiences" data-en="Marketplace" data-ar="السوق">Marketplace</a>
+      <a href="#experiences" data-en="Dining" data-ar="المطاعم">Dining</a>
+      <a href="#experiences" data-en="Day Use" data-ar="اليوم الواحد">Day Use</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button search-toggle"
+              aria-label="Show search"
+              title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.7"></circle>
+          <path d="m16 16 4.2 4.2"></path>
+        </svg>
+      </button>
+
+      <label class="language-picker">
+        <span aria-hidden="true">◎</span>
+        <select id="language-select" aria-label="Choose language">
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+        </select>
+      </label>
+
+      <a class="button button-dark header-contact"
+         href="#contact"
+         data-en="Contact Us"
+         data-ar="تواصل معنا">Contact Us</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-photo"
+           role="img"
+           aria-label="Golden-hour view of feluccas sailing on the Nile near Aswan"></div>
+      <div class="hero-wash"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow"
+           data-en="YOUR ASWAN JOURNEY STARTS HERE"
+           data-ar="رحلتك في أسوان تبدأ من هنا">
+          YOUR ASWAN JOURNEY STARTS HERE
+        </p>
+
+        <h1 data-en="Discover more.<br>Feel <em>Aswan.</em>"
+            data-ar="اكتشف أكثر.<br>عِش سحر <em>أسوان.</em>">
+          Discover more.<br>Feel <em>Aswan.</em>
+        </h1>
+
+        <p class="hero-copy"
+           data-en="One place to explore boat trips, unique stays, local products, dining and day-use experiences in Aswan."
+           data-ar="مكان واحد لاكتشاف رحلات المراكب والإقامات المميزة والمنتجات المحلية والمطاعم وتجارب اليوم الواحد في أسوان.">
+          One place to explore boat trips, unique stays, local products, dining and day-use experiences in Aswan.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="button button-dark button-large" href="#experiences">
+            <span data-en="Explore Nilvora" data-ar="اكتشف نيلفورا">Explore Nilvora</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="button button-glass"
+             href="/download/nilvora-android.apk"
+             download="Nilvora.apk">
+            <span data-en="Download the app" data-ar="حمّل التطبيق">Download the app</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-dot"></span>
+          <span data-en="Made for curious travellers and local discoveries"
+                data-ar="للمسافرين ومحبي اكتشاف التجارب المحلية">
+            Made for curious travellers and local discoveries
+          </span>
+        </div>
       </div>
-    </div>
-    <div class="hero-bottom"><span>24°05′N&nbsp; 32°54′E</span><span data-en="ASWAN · EGYPT" data-ar="أسوان · مصر">ASWAN · EGYPT</span><span>01 / 04</span></div>
-    <div class="hero-side-note">NILVORA&nbsp; — &nbsp;A LOCAL POINT OF VIEW</div>
-  </section>
 
-  <section class="intro-band section-shell">
-    <div class="section-index"><span>01</span><span class="index-line"></span><span data-en="A DIFFERENT PERSPECTIVE" data-ar="رؤية مختلفة">A DIFFERENT PERSPECTIVE</span></div>
-    <div class="intro-copy"><h2 data-en="A slower rhythm.<br><em>A deeper connection.</em>" data-ar="إيقاع أهدأ.<br><em>وتواصل أعمق.</em>">A slower rhythm.<br><em>A deeper connection.</em></h2><p data-en="Aswan is best discovered beyond the itinerary. Nilvora brings the river, stays, local experiences and independent makers into one considered journey." data-ar="تُكتشف أسوان بأجمل صورها بعيداً عن الخطط المعتادة. تجمع نيلفورا النهر والإقامات والتجارب المحلية وصنّاع المنتجات في رحلة واحدة.">Aswan is best discovered beyond the itinerary. Nilvora brings the river, stays, local experiences and independent makers into one considered journey.</p></div>
-    <div class="triangle-stamp" aria-hidden="true"><i></i><i></i><i></i></div>
-  </section>
+      <div class="hero-floating-card">
+        <div class="floating-card-top">
+          <span class="mini-sun">✳</span>
+          <span data-en="A different kind of escape"
+                data-ar="تجربة مختلفة تستحق الاكتشاف">
+            A different kind of escape
+          </span>
+        </div>
 
-  <section class="experiences section-shell" id="experiences">
-    <div class="section-top"><div><p class="eyebrow" data-en="FIND YOUR OWN ASWAN" data-ar="اكتشف أسوان بطريقتك">FIND YOUR OWN ASWAN</p><h2 data-en="Ways to <em>experience.</em>" data-ar="طرق <em>لتعيش التجربة.</em>">Ways to <em>experience.</em></h2></div><p class="section-note" data-en="From open water to intimate local moments, begin wherever your curiosity takes you." data-ar="من رحابة النهر إلى اللحظات المحلية القريبة، ابدأ من حيث يأخذك فضولك.">From open water to intimate local moments, begin wherever your curiosity takes you.</p></div>
-    <div class="experience-layout">
-      <a class="experience-tile tile-boats" id="boats" href="#nile-story">
-        <img src="images/nilvora_boats_nile_cruise.webp" data-image="boats" alt="Boat experience on the Nile" loading="lazy">
-        <span class="tile-number">01 / ON THE WATER</span><span class="tile-copy"><small data-en="SAIL INTO THE DAY" data-ar="أبحر نحو يوم جديد">SAIL INTO THE DAY</small><strong data-en="Boats &<br>river journeys" data-ar="المراكب ورحلات<br>النيل">Boats &<br>river journeys</strong><b>↗</b></span>
+        <strong data-en="The Nile, your way."
+                data-ar="النيل على طريقتك.">
+          The Nile, your way.
+        </strong>
+
+        <span class="floating-card-bottom"
+              data-en="Experiences · Places · Local finds"
+              data-ar="تجارب · أماكن · منتجات محلية">
+          Experiences · Places · Local finds
+        </span>
+      </div>
+
+      <a href="#experiences"
+         class="scroll-cue"
+         aria-label="Scroll to experiences">
+        <span></span>
       </a>
-      <a class="experience-tile tile-stays" id="stays" href="#contact">
-        <img src="images/nilvora_stays_nile_view_bedroom.webp" data-image="stays" alt="A welcoming room overlooking the Nile" loading="lazy">
-        <span class="tile-number">02 / A PLACE TO PAUSE</span><span class="tile-copy"><small data-en="STAY A LITTLE LONGER" data-ar="امكث قليلاً">STAY A LITTLE LONGER</small><strong data-en="Stays with<br>a view" data-ar="إقامات بإطلالة<br>مميزة">Stays with<br>a view</strong><b>↗</b></span>
+    </section>
+
+    <!-- Intro Strip -->
+    <section class="intro-strip section-wrap">
+      <div><span class="strip-number">01</span><p data-en="Plan less." data-ar="خطط أقل.">Plan less.</p></div>
+      <div><span class="strip-number">02</span><p data-en="Discover more." data-ar="اكتشف أكثر.">Discover more.</p></div>
+      <div><span class="strip-number">03</span><p data-en="Feel Aswan." data-ar="عِش أسوان.">Feel Aswan.</p></div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="section-wrap experiences-section" id="experiences">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"
+             data-en="FIND YOUR KIND OF ASWAN"
+             data-ar="اكتشف أسوان كما تحب">
+            FIND YOUR KIND OF ASWAN
+          </p>
+
+          <h2 data-en="One destination.<br><em>Many ways to feel it.</em>"
+              data-ar="وجهة واحدة.<br><em>تجارب لا تُنسى.</em>">
+            One destination.<br><em>Many ways to feel it.</em>
+          </h2>
+        </div>
+
+        <p class="section-description"
+           data-en="From a sail across the river to a taste of Nubian culture, explore the experiences that make every visit your own."
+           data-ar="من رحلة هادئة في النيل إلى اكتشاف الثقافة النوبية، اختر التجارب التي تجعل كل زيارة مختلفة.">
+          From a sail across the river to a taste of Nubian culture, explore the experiences that make every visit your own.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <a class="experience-card" href="#contact">
+          <div class="card-image">
+            <img loading="lazy"
+                 src="https://media.nilvora.online/Golden-Hour%20Felucca%20River%20Cruise.png"
+                 alt="Sailing and water experiences">
+            <span class="card-index">01 / 05</span>
+          </div>
+          <div class="card-copy">
+            <div>
+              <h3 data-en="Boats & River Trips" data-ar="المراكب ورحلات النيل">Boats & River Trips</h3>
+              <p data-en="Set sail. Slow down." data-ar="أبحر واستمتع باللحظة.">Set sail. Slow down.</p>
+              <p class="price-note"
+                 data-en="Starting from EGP 850 ·"
+                 data-ar="تبدأ الأسعار من 850 جنيهًا">
+                Starting from EGP 850 ·
+              </p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="experience-card" href="#contact">
+          <div class="card-image">
+            <img loading="lazy"
+                 src="https://media.nilvora.online/Golden-Hour%20Nile%20Oasis%20Retreat.png"
+                 alt="A welcoming place to stay">
+            <span class="card-index">02 / 05</span>
+          </div>
+          <div class="card-copy">
+            <div>
+              <h3 data-en="Stays" data-ar="الإقامات">Stays</h3>
+              <p data-en="Find your place to unwind." data-ar="اعثر على مكانك للاسترخاء.">Find your place to unwind.</p>
+              <p class="price-note"
+                 data-en="Starting from EGP 1,600 ·"
+                 data-ar="تبدأ الأسعار من 1600 جنيهًا">
+                Starting from EGP 1,600 ·
+              </p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="experience-card" href="#contact">
+          <div class="card-image">
+            <img loading="lazy"
+                 src="https://media.nilvora.online/a_vibrant_detailed_street_market_scene_in_warm_go.png"
+                 alt="Handcrafted local products">
+            <span class="card-index">03 / 05</span>
+          </div>
+          <div class="card-copy">
+            <div>
+              <h3 data-en="Local Marketplace" data-ar="السوق المحلي">Local Marketplace</h3>
+              <p data-en="Discover products with a story."
+                 data-ar="اكتشف منتجات محلية لكل منها حكاية.">
+                Discover products with a story.
+              </p>
+              <p class="price-note"
+                 data-en="Order today, delivered anywhere in Egypt."
+                 data-ar="اطلب الآن ونوصّل طلبك لأي مكان في مصر.">
+                Order today, delivered anywhere in Egypt.
+              </p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="experience-card" href="#contact">
+          <div class="card-image">
+            <img loading="lazy"
+                 src="https://media.nilvora.online/a_warm_cinematic_high_resolution_outdoor_waterfr.png"
+                 alt="A beautifully served dining experience">
+            <span class="card-index">04 / 05</span>
+          </div>
+          <div class="card-copy">
+            <div>
+              <h3 data-en="Dining" data-ar="المطاعم">Dining</h3>
+              <p data-en="Enjoy a Nile-side dining experience."
+                 data-ar="استمتع بتجربة طعام على ضفاف النيل.">
+                Enjoy a Nile-side dining experience.
+              </p>
+              <p class="price-note"
+                 data-en="Reserve your table with a deposit from EGP 50."
+                 data-ar="احجز مكانك في مطعم على النيل بعربون يبدأ من 50 جنيهًا.">
+                Reserve your table with a deposit from EGP 50.
+              </p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="experience-card" href="#contact">
+          <div class="card-image">
+            <img loading="lazy"
+                 src="https://media.nilvora.online/wide_sunlit_resort_scene_in_a_realistic_travel_ph.png"
+                 alt="A relaxing day by the water">
+            <span class="card-index">05 / 05</span>
+          </div>
+          <div class="card-copy">
+            <div>
+              <h3 data-en="Day Use" data-ar="تجارب اليوم الواحد">Day Use</h3>
+              <p data-en="Make a day feel like a getaway."
+                 data-ar="اجعل يومك إجازة صغيرة.">
+                Make a day feel like a getaway.
+              </p>
+              <p class="price-note"
+                 data-en="Day use from EGP 950 ·"
+                 data-ar="اليوم الواحد يبدأ من 950 جنيهًا">
+                Day use from EGP 950 ·
+              </p>
+            </div>
+            <span class="card-arrow">↗</span>
+          </div>
+        </a>
+
+      </div>
+
+      <p class="availability-note"
+         data-en="Experiences and availability are being prepared. Contact us to learn more."
+         data-ar="نعمل على تجهيز التجارب والتوافر. تواصل معنا لمعرفة المزيد.">
+        Experiences and availability are being prepared. Contact us to learn more.
+      </p>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+      <div class="story-image">
+        <img loading="lazy"
+             src="assets/aswan-hero.png"
+             alt="Feluccas on the Nile at golden hour">
+      </div>
+
+      <div class="story-copy">
+        <p class="eyebrow" data-en="THE SPIRIT OF THE SOUTH" data-ar="روح الجنوب">THE SPIRIT OF THE SOUTH</p>
+
+        <h2 data-en="More than a place.<br><em>A feeling to take with you.</em>"
+            data-ar="أكثر من مجرد مكان.<br><em>إحساس يبقى معك.</em>">
+          More than a place.<br><em>A feeling to take with you.</em>
+        </h2>
+
+        <p data-en="Nilvora brings the many sides of Aswan closer together — its river, its hospitality, its flavours and the people who make it special."
+           data-ar="تجمع نيلفورا جوانب أسوان المختلفة في مكان واحد؛ نيلها وضيافتها ونكهاتها وأهلها الذين يمنحونها طابعها الخاص.">
+          Nilvora brings the many sides of Aswan closer together — its river, its hospitality, its flavours and the people who make it special.
+        </p>
+
+        <a class="text-link" href="#why-nilvora">
+          <span data-en="Get to know Nilvora" data-ar="تعرّف على نيلفورا">Get to know Nilvora</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Why Nilvora -->
+    <section class="section-wrap why-section" id="why-nilvora">
+      <div class="section-heading centered">
+        <p class="eyebrow"
+           data-en="A MORE CONNECTED WAY TO EXPLORE"
+           data-ar="طريقة أكثر سهولة لاكتشاف المكان">
+          A MORE CONNECTED WAY TO EXPLORE
+        </p>
+
+        <h2 data-en="Why <em>Nilvora?</em>" data-ar="لماذا <em>نيلفورا؟</em>">
+          Why <em>Nilvora?</em>
+        </h2>
+
+        <p class="section-description"
+           data-en="A thoughtful starting point for discovering experiences and supporting local businesses."
+           data-ar="بداية بسيطة لاكتشاف التجارب ودعم الأنشطة التجارية المحلية.">
+          A thoughtful starting point for discovering experiences and supporting local businesses.
+        </p>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="benefit">
+          <div class="benefit-icon mint">◇</div>
+          <h3 data-en="Experiences in one place" data-ar="تجارب في مكان واحد">Experiences in one place</h3>
+          <p data-en="Explore different kinds of activities, stays and local finds."
+             data-ar="اكتشف الأنشطة والإقامات والمنتجات المحلية.">
+            Explore different kinds of activities, stays and local finds.
+          </p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-icon sand">⌖</div>
+          <h3 data-en="Discover local gems" data-ar="اكتشف كنوز المكان">Discover local gems</h3>
+          <p data-en="Get closer to the character, culture and flavours of Aswan."
+             data-ar="اقترب من طابع أسوان وثقافتها ونكهاتها.">
+            Get closer to the character, culture and flavours of Aswan.
+          </p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-icon mint">♡</div>
+          <h3 data-en="Support local businesses" data-ar="ادعم الأنشطة المحلية">Support local businesses</h3>
+          <p data-en="Help travellers find the people and places behind each experience."
+             data-ar="ساعد الزوار على اكتشاف أصحاب التجارب والأماكن المحلية.">
+            Help travellers find the people and places behind each experience.
+          </p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-icon blue">◌</div>
+          <h3 data-en="A simpler journey" data-ar="رحلة أكثر سهولة">A simpler journey</h3>
+          <p data-en="A clear place to start planning your next Aswan experience."
+             data-ar="نقطة بداية واضحة للتخطيط لتجربتك القادمة في أسوان.">
+            A clear place to start planning your next Aswan experience.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Download App Section -->
+    <section class="download-section" id="download">
+      <div class="download-text">
+
+        <p class="eyebrow"
+           data-en="DISCOVER NILVORA ON ANDROID"
+           data-ar="اكتشف نيلفورا على أندرويد">
+          DISCOVER NILVORA ON ANDROID
+        </p>
+
+        <h2 data-en="Your next story<br>starts with <em>Nilvora.</em>"
+            data-ar="حكايتك القادمة<br>تبدأ مع <em>نيلفورا.</em>">
+          Your next story<br>starts with <em>Nilvora.</em>
+        </h2>
+
+        <p data-en="Download the Nilvora app and discover Aswan in a new way."
+           data-ar="حمّل تطبيق نيلفورا واكتشف أسوان بطريقة جديدة.">
+          Download the Nilvora app and discover Aswan in a new way.
+        </p>
+
+        <div class="store-buttons">
+          <a class="store-badge app-download-button"
+             href="/download/nilvora-android.apk"
+             download="Nilvora.apk"
+             aria-label="Download the Nilvora Android app">
+            <span class="play-symbol">↓</span>
+            <span>
+              <small data-en="DOWNLOAD FOR ANDROID" data-ar="تحميل للأندرويد">DOWNLOAD FOR ANDROID</small>
+              <strong data-en="Download Nilvora " data-ar="تحميل تطبيق نيلفورا">Download Nilvora </strong>
+            </span>
+          </a>
+        </div>
+
+        <div class="coming-note app-test-note">
+          <span class="clock-icon">ⓘ</span>
+          <div>
+            <strong data-en="Early Access" data-ar="إتاحة مبكرة">Early Access</strong>
+            <p data-en="Get an early look at the Nilvora mobile experience before our official launch."
+               data-ar="اكتشف تجربة نيلفورا على هاتفك قبل الإطلاق الرسمي.">
+              Get an early look at the Nilvora mobile experience before our official launch.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="download-art">
+        <img src="assets/nilvora-logo.jpeg" alt="Nilvora" class="download-logo">
+        <div class="art-sun"></div>
+        <div class="art-horizon"></div>
+        <div class="art-wave"></div>
+        <div class="art-palm">♣</div>
+
+        <div class="art-phone">
+          <div class="phone-speaker"></div>
+          <img src="assets/nilvora-logo.jpeg" alt="">
+          <span>NILVORA</span>
+          <small data-en="Discover more." data-ar="اكتشف أكثر.">Discover more.</small>
+          <b data-en="Feel Aswan." data-ar="عِش أسوان.">Feel Aswan.</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-wrap" id="contact">
+      <div>
+        <p class="eyebrow" data-en="LET'S CONNECT" data-ar="لنتواصل">LET'S CONNECT</p>
+        <h2 data-en="Have a question?<br><em>We’d love to hear from you.</em>"
+            data-ar="لديك سؤال؟<br><em>يسعدنا التواصل معك.</em>">
+          Have a question?<br><em>We’d love to hear from you.</em>
+        </h2>
+      </div>
+
+      <div class="contact-card">
+        <p data-en="For general enquiries, partnerships and business questions, get in touch by email."
+           data-ar="للاستفسارات العامة والشراكات والتعاون التجاري، تواصل معنا عبر البريد الإلكتروني.">
+          For general enquiries, partnerships and business questions, get in touch by email.
+        </p>
+
+        <a class="button button-dark" href="mailto:nilvora01@gmail.com">
+          nilvora01@gmail.com <span>↗</span>
+        </a>
+
+        <p class="contact-detail">
+          <a href="tel:+201110687890">+20 111 068 7890</a>
+        </p>
+
+        <p class="contact-detail"
+           data-en="Aswan, Egypt · Online services"
+           data-ar="أسوان، مصر · خدمات أونلاين">
+          Aswan, Egypt · Online services
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="footer-brand" href="#home">
+        <img src="assets/nilvora-logo.jpeg" alt="Nilvora logo">
+        <span>NILVORA</span>
       </a>
-      <a class="experience-tile tile-activities" id="activities" href="#culture">
-        <img src="images/nilvora_activities_nubian_day_use.webp" data-image="activities" alt="Nubian day-use experience in Aswan" loading="lazy">
-        <span class="tile-number">03 / LOCAL MOMENTS</span><span class="tile-copy"><small data-en="MAKE A DAY OF IT" data-ar="اصنع يوماً مختلفاً">MAKE A DAY OF IT</small><strong data-en="Activities &<br>day escapes" data-ar="أنشطة ورحلات<br>يومية">Activities &<br>day escapes</strong><b>↗</b></span>
-      </a>
-      <a class="experience-tile tile-dining" id="dining" href="#contact">
-        <div class="image-placeholder placeholder-dining"><span>DINING PHOTOGRAPHY<br>TO BE ADDED</span></div>
-        <span class="tile-number">04 / LOCAL FLAVOURS</span><span class="tile-copy"><small data-en="GATHER AROUND THE TABLE" data-ar="اجتمعوا حول المائدة">GATHER AROUND THE TABLE</small><strong data-en="Dining by<br>the Nile" data-ar="طعام على<br>ضفاف النيل">Dining by<br>the Nile</strong><b>↗</b></span>
-      </a>
+
+      <p data-en="Discover more. Feel Aswan."
+         data-ar="اكتشف أكثر. عِش أسوان.">
+        Discover more. Feel Aswan.
+      </p>
+
+      <nav aria-label="Footer navigation">
+        <a href="#why-nilvora" data-en="About" data-ar="عن نيلفورا">About</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+        <a href="policies/terms.html" data-en="Terms" data-ar="الشروط">Terms</a>
+        <a href="policies/privacy.html" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+        <a href="policies/refunds.html"
+           data-en="Cancellation & Refunds"
+           data-ar="الإلغاء والاسترداد">
+          Cancellation & Refunds
+        </a>
+      </nav>
     </div>
-  </section>
 
-  <section class="nile-story" id="nile-story">
-    <div class="nile-image"><img src="images/nilvora_hero_nile_cruise_panorama.webp" data-image="panorama" alt="Panoramic Nile cruise in Aswan" loading="lazy"><span class="image-caption">THE NILE, ASWAN</span></div>
-    <div class="nile-copy"><p class="eyebrow" data-en="THE RIVER SETS THE PACE" data-ar="النهر يحدد الإيقاع">THE RIVER SETS THE PACE</p><h2 data-en="Let the day<br><em>unfold.</em>" data-ar="دع يومك<br><em>يمضي بجماله.</em>">Let the day<br><em>unfold.</em></h2><p data-en="A sail across the water. A view that asks you to stay a little longer. A different way to see the familiar bends of the Nile." data-ar="رحلة هادئة فوق الماء، وإطلالة تدعوك للبقاء قليلاً، وطريقة مختلفة لرؤية انحناءات النيل المألوفة.">A sail across the water. A view that asks you to stay a little longer. A different way to see the familiar bends of the Nile.</p><a class="underlined-link" href="#boats" data-en="Explore boat experiences" data-ar="اكتشف تجارب المراكب">Explore boat experiences <span>↗</span></a><div class="nile-detail"><img src="images/nilvora_nile_view_lounge.webp" data-image="lounge" alt="A relaxed Nile-view lounge" loading="lazy"><span data-en="A VIEW WORTH LINGERING OVER" data-ar="إطلالة تستحق التمهّل">A VIEW WORTH LINGERING OVER</span></div></div>
-  </section>
-
-  <section class="culture-section" id="culture">
-    <div class="culture-image"><img src="images/nilvora_activities_nubian_day_use.webp" data-image="activities" alt="A local day-use experience in Aswan" loading="lazy"></div>
-    <div class="culture-copy"><p class="eyebrow light" data-en="CLOSER TO THE PLACE" data-ar="أقرب إلى روح المكان">CLOSER TO THE PLACE</p><h2 data-en="Meet the <em>spirit</em><br>of the south." data-ar="اقترب من <em>روح</em><br>الجنوب.">Meet the <em>spirit</em><br>of the south.</h2><p data-en="Discover local experiences and the places that make Aswan feel like nowhere else. Take time to explore at your own pace." data-ar="اكتشف التجارب المحلية والأماكن التي تمنح أسوان طابعها الخاص. خذ وقتك واستمتع بالاكتشاف على مهل.">Discover local experiences and the places that make Aswan feel like nowhere else. Take time to explore at your own pace.</p><a class="button button-outline-light" href="#activities" data-en="Explore local experiences" data-ar="اكتشف التجارب المحلية">Explore local experiences <span>↗</span></a><div class="culture-triangles" aria-hidden="true"><i></i><i></i><i></i></div></div>
-  </section>
-
-  <section class="bazaar-section section-shell" id="bazaar">
-    <div class="bazaar-heading"><div class="section-index"><span>02</span><span class="index-line"></span><span data-en="THE LOCAL EDIT" data-ar="مختارات محلية">THE LOCAL EDIT</span></div><p class="eyebrow" data-en="TAKE A LITTLE ASWAN HOME" data-ar="خذ معك قطعة من أسوان">TAKE A LITTLE ASWAN HOME</p><h2 data-en="Made here.<br><em>Found by you.</em>" data-ar="صُنع هنا.<br><em>واكتشفه أنت.</em>">Made here.<br><em>Found by you.</em></h2><p data-en="Nilvora Bazaar brings together local crafts, traditional flavours and thoughtful finds from Aswan." data-ar="يجمع بازار نيلفورا الحرف المحلية والنكهات التقليدية والمنتجات المميزة من أسوان.">Nilvora Bazaar brings together local crafts, traditional flavours and thoughtful finds from Aswan.</p><a class="underlined-link" href="#contact" data-en="Explore Nilvora Bazaar" data-ar="اكتشف بازار نيلفورا">Explore Nilvora Bazaar <span>↗</span></a></div>
-    <div class="bazaar-gallery">
-      <article class="bazaar-item craft"><div class="image-placeholder placeholder-craft"><span>CRAFT PHOTOGRAPHY<br>TO BE ADDED</span></div><p>01 / CRAFT & MAKING</p><h3 data-en="Handmade crafts" data-ar="حرف يدوية">Handmade crafts</h3></article>
-      <article class="bazaar-item spices"><div class="image-placeholder placeholder-spices"><span>SPICE PHOTOGRAPHY<br>TO BE ADDED</span></div><p>02 / FLAVOURS</p><h3 data-en="Spices & local foods" data-ar="توابل وأطعمة محلية">Spices & local foods</h3></article>
-      <article class="bazaar-item gifts"><div class="image-placeholder placeholder-gifts"><span>GIFT PHOTOGRAPHY<br>TO BE ADDED</span></div><p>03 / THOUGHTFUL FINDS</p><h3 data-en="Gifts & keepsakes" data-ar="هدايا وتذكارات">Gifts & keepsakes</h3></article>
+    <div class="footer-bottom">
+      <span>
+        © <span id="year">2026</span> Nilvora.
+        <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span>
+      </span>
+      <span class="footer-location">ASWAN · EGYPT</span>
     </div>
-  </section>
+  </footer>
 
-  <section class="why-section section-shell" id="why-nilvora">
-    <div class="why-heading"><p class="eyebrow" data-en="THE NILVORA POINT OF VIEW" data-ar="رؤية نيلفورا">THE NILVORA POINT OF VIEW</p><h2 data-en="Aswan, brought<br><em>a little closer.</em>" data-ar="أسوان، أقرب<br><em>إليك.</em>">Aswan, brought<br><em>a little closer.</em></h2></div>
-    <div class="why-list">
-      <article><span>01</span><div><h3 data-en="Discover with intention" data-ar="اكتشف باهتمام">Discover with intention</h3><p data-en="Find experiences, stays and places worth making time for." data-ar="اعثر على تجارب وإقامات وأماكن تستحق أن تمنحها وقتك.">Find experiences, stays and places worth making time for.</p></div></article>
-      <article><span>02</span><div><h3 data-en="Explore local connections" data-ar="اكتشف الروابط المحلية">Explore local connections</h3><p data-en="Get closer to the independent businesses behind the experience." data-ar="اقترب من الأعمال المحلية والأشخاص وراء كل تجربة.">Get closer to the independent businesses behind the experience.</p></div></article>
-      <article><span>03</span><div><h3 data-en="Take the long way" data-ar="استمتع بالطريق">Take the long way</h3><p data-en="Make room for the river, the details and the moments in between." data-ar="اترك مساحة للنهر والتفاصيل واللحظات الصغيرة بينهما.">Make room for the river, the details and the moments in between.</p></div></article>
-    </div>
-  </section>
+  <!-- Search Panel -->
+  <div class="search-panel" id="search-panel" hidden>
+    <label for="site-search"
+           data-en="What would you like to discover?"
+           data-ar="ماذا تريد أن تكتشف؟">
+      What would you like to discover?
+    </label>
 
-  <section class="closing-cta" aria-labelledby="closing-title"><div class="closing-art" aria-hidden="true"><i></i><i></i><i></i></div><p class="eyebrow light" data-en="YOUR ASWAN STORY STARTS HERE" data-ar="حكايتك في أسوان تبدأ هنا">YOUR ASWAN STORY STARTS HERE</p><h2 id="closing-title" data-en="Come closer<br>to <em>Aswan.</em>" data-ar="اقترب أكثر<br>من <em>أسوان.</em>">Come closer<br>to <em>Aswan.</em></h2><a class="button button-gold" href="#experiences" data-en="Start exploring" data-ar="ابدأ الاكتشاف">Start exploring <span>↗</span></a></section>
+    <input id="site-search" type="search" placeholder="Boats, stays, dining…">
 
-  <section class="contact-section section-shell" id="contact"><div><p class="eyebrow" data-en="A NOTE, A QUESTION, A HELLO" data-ar="رسالة أو سؤال أو تحية">A NOTE, A QUESTION, A HELLO</p><h2 data-en="Let's make<br><em>something memorable.</em>" data-ar="لنصنع معاً<br><em>ذكرى جميلة.</em>">Let's make<br><em>something memorable.</em></h2></div><div class="contact-copy"><p data-en="For general enquiries, partnerships and business questions, we'd be happy to hear from you." data-ar="للاستفسارات العامة والشراكات والتعاون التجاري، يسعدنا تواصلكم معنا.">For general enquiries, partnerships and business questions, we'd be happy to hear from you.</p><a class="underlined-link" href="mailto:nilvora01@gmail.com">nilvora01@gmail.com <span>↗</span></a><p><a href="tel:+201110687890">+20 111 068 7890</a><br>Aswan, Egypt</p></div></section>
-</main>
-<footer class="site-footer"><div class="footer-main"><a class="footer-brand" href="#home"><img src="assets/nilvora-logo.jpeg" alt="Nilvora"><span>NILVORA</span></a><p data-en="A local point of view.<br>Discover more. Feel Aswan." data-ar="رؤية من قلب المكان.<br>اكتشف أكثر. عِش أسوان.">A local point of view.<br>Discover more. Feel Aswan.</p><nav aria-label="Footer navigation"><a href="#experiences">Experiences</a><a href="#culture">Culture</a><a href="#bazaar">Bazaar</a><a href="#contact">Contact</a><a href="policies/terms.html">Terms</a><a href="policies/privacy.html">Privacy</a><a href="policies/refunds.html">Cancellation & Refunds</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> Nilvora. All rights reserved.</span><span>ASWAN · EGYPT</span><span class="footer-signoff">MADE TO DISCOVER</span></div></footer>
-</body></html>
+    <button class="button button-dark"
+            id="search-submit"
+            data-en="Explore"
+            data-ar="استكشف">
+      Explore
+    </button>
+
+    <button class="search-close" aria-label="Close search">×</button>
+    <p class="search-feedback" id="search-feedback"></p>
+  </div>
+
+</body>
+</html>
