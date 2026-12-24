@@ -1,5 +1,17 @@
 
 (() => {
+  if (window.nilvoraImages) {
+    document.querySelectorAll('[data-image]').forEach(image => {
+      const source = window.nilvoraImages[image.dataset.image];
+      if (source) image.src = source;
+    });
+
+    document.querySelectorAll('[data-css-image]').forEach(element => {
+      const source = window.nilvoraImages[element.dataset.cssImage];
+      if (source) element.style.backgroundImage = `url('${source}')`;
+    });
+  }
+
   const body = document.body;
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
